@@ -1,0 +1,1288 @@
+{
+  "version": "2.2.0",
+  "summary": {
+    "title": "gogo-sheets",
+    "owner": "TimeZHero",
+    "description": "A terminal viewer and editor for .xlsx spreadsheets, with a macOS application that lets Finder open spreadsheets with it. It runs as the signed-in user, has no network access, no accounts and no stored secrets. The untrusted input is the spreadsheet itself, its file name and pasted text; the asset to protect is the spreadsheet it saves back.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Opening a spreadsheet",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.2.0",
+        "description": "From the file on disk to the frames on screen and back to the file on save, and the double-click path through GogoSheets.app.",
+        "cells": [
+          {
+            "position": {
+              "x": 250,
+              "y": 20
+            },
+            "size": {
+              "width": 1130,
+              "height": 660
+            },
+            "attrs": {
+              "headerText": {
+                "text": "The person's user account"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "4d950273-ea40-4624-9eaa-80f505b71a1a",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "The person's user account",
+              "description": "Everything here runs with the rights of the signed-in user; nothing runs elevated and nothing listens on the network.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 20,
+              "y": 200
+            },
+            "size": {
+              "width": 200,
+              "height": 280
+            },
+            "attrs": {
+              "headerText": {
+                "text": "Content from elsewhere"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "5fbf7739-66c1-435e-b35d-66b150cdb3b2",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Content from elsewhere",
+              "description": "A spreadsheet can come from anyone: its content is untrusted even though the file sits on the person's disk.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 45,
+              "y": 250
+            },
+            "size": {
+              "width": 150,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Spreadsheet author"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "cee58e26-3266-475c-916f-a79d78b6aff1",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Spreadsheet author",
+              "description": "Whoever produced the .xlsx file; possibly hostile.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 290,
+              "y": 60
+            },
+            "size": {
+              "width": 150,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Person"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "b8c81ace-c084-40e8-a9f3-1c8b43b83a60",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Person",
+              "description": "Opens spreadsheets from a terminal or by double-clicking them in Finder, and runs install once.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 45,
+              "y": 380
+            },
+            "size": {
+              "width": 150,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Spreadsheet file (.xlsx)"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "04f8c0f6-2b0e-4218-b109-2070070a9ba1",
+            "zIndex": 3,
+            "data": {
+              "type": "tm.Store",
+              "name": "Spreadsheet file (.xlsx)",
+              "description": "A zip archive of XML parts chosen by the person. Read when opened; replaced as a whole when the person saves.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false
+            }
+          },
+          {
+            "position": {
+              "x": 330,
+              "y": 330
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "Workbook reader"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "73111de8-3c1d-4049-a13b-103c1a0c3425",
+            "zIndex": 4,
+            "data": {
+              "type": "tm.Process",
+              "name": "Workbook reader",
+              "description": "internal/workbook: opens the archive, streams the XML parts and turns them into sheets, cells and styles.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "c04339d9-f13e-4986-87dd-51910d5d112a",
+                  "title": "Archive or XML built to exhaust memory",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "A small file can expand into gigabytes (zip bomb), declare millions of cells or merged areas, or nest elements deeply, to make the viewer consume all memory or CPU.",
+                  "mitigation": "Each part is read through a 256 MiB cap; the workbook stops at 2,000,000 cells and 500,000 merged cells with a warning; sheets and shared strings are streamed element by element; row, column and reference values are bounds-checked; encoding/xml limits nesting depth. Per OWASP XML Security: size, count and depth limits.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "cbfdf4f8-7c3f-4b64-aa7a-65af845c6749",
+                  "title": "XML entities and external references",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "A part could declare a DTD with external entities (XXE) to read local files or reach the network, or internal entities that expand exponentially.",
+                  "mitigation": "encoding/xml never processes DTDs, resolves no external entity and expands no custom entity; relationship targets are looked up only inside the archive and never opened as file paths or URLs. A malformed part is rejected, not repaired (OWASP XML Security).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "The signed-in user"
+            }
+          },
+          {
+            "position": {
+              "x": 620,
+              "y": 330
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "Viewer and editor"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "fda37dff-6b0e-4299-b4cf-2087adab1fe1",
+            "zIndex": 5,
+            "data": {
+              "type": "tm.Process",
+              "name": "Viewer and editor",
+              "description": "internal/viewer and internal/terminal: lays the sheet out as a frame, paints it, reacts to keys, the mouse and pasted text, offers the menu for rows, columns and sheets, and keeps the changes and their undo history.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "89ad05d7-e07b-4b10-9da4-57d0d49a7cad",
+                  "title": "Malformed or oversized input sequences",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Bytes pasted or sent to the terminal's input could form endless or invalid escape sequences.",
+                  "mitigation": "The decoder drops unknown sequences, discards any sequence longer than 64 bytes and bounds the queue of pending events; mouse coordinates are clamped to the grid.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "34a17d8a-8fc8-4dd6-93a5-5e0ad80ca4a5",
+                  "title": "Outdated formula results shown as current",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Formulas are never evaluated. After an edit, a formula that reads the edited cell still holds the result computed before the edit; shown as is, or saved as is, it would pass for a current number.",
+                  "mitigation": "Every formula that reads an edited cell, directly or through other formulas, is marked stale and drawn differently; formulas whose inputs cannot be told from their text (names, INDIRECT, OFFSET, other workbooks) go stale on any edit. On save their stored results are removed and the workbook asks for a full recalculation, so no application shows the old number.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                },
+                {
+                  "id": "ba911775-2c1d-4d60-b4c1-d68bdd9e53b2",
+                  "title": "Undo applied to a workbook it no longer fits",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "Undo steps hold cells and positions as they were when the step was made. After a save the workbook is the file read again; replaying an older step could put cells back at positions that no longer mean the same.",
+                  "mitigation": "The undo and redo history is dropped on every successful save. Within a session steps are undone strictly in reverse order, so each one meets the state it left.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "The signed-in user"
+            }
+          },
+          {
+            "position": {
+              "x": 930,
+              "y": 250
+            },
+            "size": {
+              "width": 150,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Terminal emulator"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "b0633e08-7915-41d8-8fcf-643937ba070d",
+            "zIndex": 6,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Terminal emulator",
+              "description": "The window the viewer draws in; it interprets escape sequences and reports keys and mouse actions.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 620,
+              "y": 560
+            },
+            "size": {
+              "width": 150,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Log file"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "4d1adb33-83e7-4548-93f3-76977bb13324",
+            "zIndex": 7,
+            "data": {
+              "type": "tm.Store",
+              "name": "Log file",
+              "description": "gogo-sheets.log in the user cache folder, or the -log path. Created with mode 0600 inside a 0700 folder.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "a0079f97-f857-429c-ad42-4e26bc01b59a",
+                  "title": "Personal data in the log",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "File names and cell contents can be personal or confidential and would outlive the session in a log.",
+                  "mitigation": "The log records only counts, durations, the file extension, step names and the kind of a save failure; never file names, sheet names, cell contents or typed text. The file is owner-only and truncated past 1 MiB (OWASP Logging).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                }
+              ],
+              "isALog": true,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false
+            }
+          },
+          {
+            "position": {
+              "x": 330,
+              "y": 100
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "install command"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "863ca716-b5d9-4ed1-ba3a-4eddf810398b",
+            "zIndex": 8,
+            "data": {
+              "type": "tm.Process",
+              "name": "install command",
+              "description": "internal/appbundle: compiles the AppleScript application, declares the .xlsx type, signs and registers it.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "7097c648-2d5b-45c7-8165-ed7faa5ba33c",
+                  "title": "Binary path breaking out of the script",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "The path of the gogo-sheets binary is written into AppleScript source; a path with quotes or line breaks could add script statements.",
+                  "mitigation": "The path is escaped as an AppleScript string literal and paths with control characters are refused. osacompile, plutil, codesign and lsregister are called by absolute path with argument lists, never through a shell (OWASP OS Command Injection Defense).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "f387c595-dec7-4fba-ab60-ea15786657c0",
+                  "title": "Overwriting an unrelated application",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "Something else may already be named GogoSheets.app in ~/Applications.",
+                  "mitigation": "An existing bundle is replaced only when its bundle identifier is io.github.timezhero.gogo-sheets; otherwise the command stops with an error.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "The signed-in user"
+            }
+          },
+          {
+            "position": {
+              "x": 620,
+              "y": 60
+            },
+            "size": {
+              "width": 150,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "GogoSheets.app"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "433b74e6-7c68-4f3a-8955-1eb6a7ebd95e",
+            "zIndex": 9,
+            "data": {
+              "type": "tm.Store",
+              "name": "GogoSheets.app",
+              "description": "~/Applications/GogoSheets.app: an ad-hoc signed AppleScript application registered as a viewer for .xlsx.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "0c6c4695-9ee1-4df2-b62f-32fc2cd240d8",
+                  "title": "Bundle or binary replaced by another local program",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "Any program running as the same user can rewrite the bundle's script or the gogo-sheets binary it points to, so a later double-click runs something else.",
+                  "mitigation": "Accepted: it needs write access to the user's home, which already allows running anything as that user. The bundle is ad-hoc signed, not notarised, so macOS does not vouch for it.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false
+            }
+          },
+          {
+            "position": {
+              "x": 930,
+              "y": 60
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "GogoSheets.app script"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "ab680b79-df0e-40eb-bb21-72f0099c9bbc",
+            "zIndex": 10,
+            "data": {
+              "type": "tm.Process",
+              "name": "GogoSheets.app script",
+              "description": "Runs when Finder opens a spreadsheet with GogoSheets: asks Terminal to run gogo-sheets on each file.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "0f012592-78ba-479c-a466-e7a9c3520c02",
+                  "title": "Automation permission over Terminal",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Elevation of privilege",
+                  "description": "The person grants GogoSheets.app permission to control Terminal; whatever replaces the bundle's script inherits that permission.",
+                  "mitigation": "Accepted with the previous threat: the script only ever sends one fixed command, and the permission is scoped to Terminal and revocable in System Settings.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "The signed-in user"
+            }
+          },
+          {
+            "position": {
+              "x": 1200,
+              "y": 250
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "Terminal shell"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "c7984aeb-0d5a-4de8-874d-449d5fc9c84b",
+            "zIndex": 11,
+            "data": {
+              "type": "tm.Process",
+              "name": "Terminal shell",
+              "description": "The shell Terminal starts for the new window; it runs the command the script sends.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "The signed-in user"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 12,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "authors",
+              "description": "The file is produced elsewhere and reaches the disk by download, mail or copy.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "f77731cd-cb07-4f12-9ff6-cdff073a00ad",
+            "source": {
+              "cell": "cee58e26-3266-475c-916f-a79d78b6aff1"
+            },
+            "target": {
+              "cell": "04f8c0f6-2b0e-4218-b109-2070070a9ba1"
+            },
+            "labels": [
+              "authors"
+            ],
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 13,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "archive parts",
+              "description": "Compressed XML parts read from the file the person named.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "291d6549-22e2-4886-885e-95b9f0fb0d4d",
+                  "title": "File changes while it is read",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "The file could be replaced between opening and reading.",
+                  "mitigation": "The archive is opened once and read through that single handle; nothing is re-opened by path while reading.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "46c8b4e3-05ed-4797-a02f-e2c790309e99",
+            "source": {
+              "cell": "04f8c0f6-2b0e-4218-b109-2070070a9ba1"
+            },
+            "target": {
+              "cell": "73111de8-3c1d-4049-a13b-103c1a0c3425"
+            },
+            "labels": [
+              "archive parts"
+            ],
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 14,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "sheets and cells",
+              "description": "Plain values in memory.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "b4426cab-4a12-4637-8a6e-820fddd95847",
+            "source": {
+              "cell": "73111de8-3c1d-4049-a13b-103c1a0c3425"
+            },
+            "target": {
+              "cell": "fda37dff-6b0e-4299-b4cf-2087adab1fe1"
+            },
+            "labels": [
+              "sheets and cells"
+            ],
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 15,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "frames",
+              "description": "Escape sequences that paint the screen, including text taken from the workbook.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "7655ec9c-8d9e-434f-8a3f-0c83723c282b",
+                  "title": "Terminal escape injection from cell text",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Cell values, sheet names and the file name are attacker-chosen. Control characters in them (ESC, the C1 CSI character, BEL), including ones hidden as _xHHHH_ escapes, could retitle the window, rewrite the screen, set the clipboard or, in some terminals, inject input that the shell later runs.",
+                  "mitigation": "All such text is drawn only through terminal.Frame, which replaces every control character (C0, DEL, C1) and invalid UTF-8 with a space before it is painted; escapes are decoded first so they are covered. Errors and warnings printed after the viewer closes are sanitised the same way, and warnings name sheets by number. Covered by tests on the painted bytes and on the error output.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "cb6ff383-47d8-4632-8397-2f0909e7d9b1",
+            "source": {
+              "cell": "fda37dff-6b0e-4299-b4cf-2087adab1fe1"
+            },
+            "target": {
+              "cell": "b0633e08-7915-41d8-8fcf-643937ba070d"
+            },
+            "labels": [
+              "frames"
+            ],
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 16,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "keys, mouse and pasted text",
+              "description": "Raw bytes from the terminal: characters, SGR mouse reports and bracketed pastes.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "e2fe393a-674c-4a3c-a66e-49d75df84161",
+                  "title": "Pasted text acting as commands",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Text copied from a web page or a document can hide control characters or key sequences; pasted into a terminal program it could trigger save, quit or edits the person did not intend.",
+                  "mitigation": "Bracketed paste is enabled, so pasted text arrives marked as such and is only ever stored as cell text, never read as keys. Control characters in it are replaced before it is stored or drawn. A paste is capped at 1 MiB and 50,000 cells and is a single undo step.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                },
+                {
+                  "id": "f84bc220-4a90-42db-b542-37953d82f7c7",
+                  "title": "Formula injection through typed or pasted text",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "Text starting with = pasted from elsewhere could become a live formula (links, external data, DDE) the next time the file is opened in a spreadsheet application.",
+                  "mitigation": "Edits are always written as inline text, numbers or booleans. Nothing typed or pasted is ever written as a formula.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "e0475c6e-d12c-420d-ac90-9053f574a08c",
+            "source": {
+              "cell": "b0633e08-7915-41d8-8fcf-643937ba070d"
+            },
+            "target": {
+              "cell": "fda37dff-6b0e-4299-b4cf-2087adab1fe1"
+            },
+            "labels": [
+              "keys, mouse and pasted text"
+            ],
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 17,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "log lines",
+              "description": "Structured lines with a per-run identifier.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "fcf21aa9-d2a5-49e1-9551-57f476803588",
+            "source": {
+              "cell": "fda37dff-6b0e-4299-b4cf-2087adab1fe1"
+            },
+            "target": {
+              "cell": "4d1adb33-83e7-4548-93f3-76977bb13324"
+            },
+            "labels": [
+              "log lines"
+            ],
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 18,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "runs",
+              "description": "The person types the command or double-clicks a file.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "42799baf-396f-4472-b008-a927328816fb",
+            "source": {
+              "cell": "b8c81ace-c084-40e8-a9f3-1c8b43b83a60"
+            },
+            "target": {
+              "cell": "863ca716-b5d9-4ed1-ba3a-4eddf810398b"
+            },
+            "labels": [
+              "runs"
+            ],
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 19,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "creates and registers",
+              "description": "osacompile, plutil, codesign and lsregister build the bundle.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "6d3842b7-6d84-4bb2-a397-d140021c100c",
+            "source": {
+              "cell": "863ca716-b5d9-4ed1-ba3a-4eddf810398b"
+            },
+            "target": {
+              "cell": "433b74e6-7c68-4f3a-8955-1eb6a7ebd95e"
+            },
+            "labels": [
+              "creates and registers"
+            ],
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 20,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "launches",
+              "description": "Finder starts the application for a double-clicked spreadsheet.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "4fe4c5c2-675d-4a6f-978d-09b4a33ee37d",
+            "source": {
+              "cell": "433b74e6-7c68-4f3a-8955-1eb6a7ebd95e"
+            },
+            "target": {
+              "cell": "ab680b79-df0e-40eb-bb21-72f0099c9bbc"
+            },
+            "labels": [
+              "launches"
+            ],
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 21,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "shell command",
+              "description": "One command line: the gogo-sheets binary and the spreadsheet's path.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "512c9304-13b4-469c-ae34-4a6cb8cf6018",
+                  "title": "File name carrying shell syntax",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "A spreadsheet named with quotes, semicolons, backticks or $() could run commands when its path is pasted into a shell command, just by being double-clicked.",
+                  "mitigation": "Both the binary path and the spreadsheet path pass through AppleScript's quoted form of, which single-quotes for the shell; the spreadsheet path is absolute and follows --, so it cannot be read as an option either (OWASP OS Command Injection Defense: escaping where a shell is unavoidable, end of options).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "ff7d0289-4afe-4455-82a2-942443e7ab7c",
+            "source": {
+              "cell": "ab680b79-df0e-40eb-bb21-72f0099c9bbc"
+            },
+            "target": {
+              "cell": "c7984aeb-0d5a-4de8-874d-449d5fc9c84b"
+            },
+            "labels": [
+              "shell command"
+            ],
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 22,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "starts",
+              "description": "exec gogo-sheets -- <file>",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "2c2473c5-93c7-4e07-bbcb-a37c93b7a5a3",
+            "source": {
+              "cell": "c7984aeb-0d5a-4de8-874d-449d5fc9c84b"
+            },
+            "target": {
+              "cell": "73111de8-3c1d-4049-a13b-103c1a0c3425"
+            },
+            "labels": [
+              "starts"
+            ],
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 23,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "saves edits",
+              "description": "On Ctrl+S: a rebuilt archive that replaces the file. It carries edited cells, moved rows and columns, rewritten formulas and added, renamed or deleted sheets.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "5b8aa705-11b4-4611-ae25-f4d6c1abc107",
+                  "title": "A save that damages the spreadsheet",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Writing a file format this large by hand can produce a workbook that no longer opens, or silently drop what the editor does not understand (charts, borders, formulas, other sheets). A crash or a full disk mid-write could leave half a file.",
+                  "mitigation": "The original is never written in place. Every part is copied byte for byte except those that changed, and in those only the changed byte ranges are replaced: edited cells, the references of rows and cells that moved, rewritten formulas, the sheet list. The result goes to a temporary file in the same folder, is read back and compared with memory (every cell, sheet name and merged area), and only then atomically renamed over the original; on any failure the original is untouched and the temporary file removed. Formula cells cannot be edited. After a structural change the calculation chain, which names cells by position, is removed with its relationship and content type, and formulas stored once for a group of cells are written out per cell.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                },
+                {
+                  "id": "c7a8a955-ff1d-4a61-befd-1241a526dfdc",
+                  "title": "Overwriting changes made by another program",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "The file may be edited by a spreadsheet application or a sync client while it is open in gogo-sheets; saving would discard those changes.",
+                  "mitigation": "The size and modification time recorded when the file was opened are checked before saving; if they differ the save is refused and the edits stay in memory. A change in the instant between that check and the rename is not detected; accepted for a single-user tool.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                },
+                {
+                  "id": "c2722c90-6dc0-417d-83de-86aabec711ec",
+                  "title": "Temporary copy readable by others",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "The temporary file holds the whole spreadsheet and sits next to the original during a save.",
+                  "mitigation": "It is created owner-only, gets the original's permissions only just before the rename, and is removed on every failure path. A save through a symbolic link replaces the file the link points to, not the link.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": ""
+                },
+                {
+                  "id": "9a65ecfe-4669-4072-85c8-d1f373892ca0",
+                  "title": "Rows, columns or sheets changed under ranges the editor does not read",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Inserting or deleting rows, columns or sheets moves cells. Anything in the file that names cells by position and is not rewritten (conditional formatting, data validation, filters, tables, charts, pivot tables, named ranges, array formulas) would silently point at other cells afterwards: wrong totals and wrong rules with no error.",
+                  "mitigation": "The reader records every such feature it meets, per sheet and per workbook, including formulas its scanner cannot fully read and sheets or cells it did not load. While one applies the operation is refused and the title bar names the feature. Formulas, merged areas and column settings, which are read, are rewritten; a formula that lost a cell gets #REF!, is marked outdated and loses its stored result on save. A sheet with attached parts cannot be deleted, so no orphaned chart or comment part is left behind.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": ""
+                },
+                {
+                  "id": "11e46f22-4e33-4e5a-be26-c4e96a76ceb6",
+                  "title": "A sheet name or formula text that breaks the XML it is written into",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "A typed sheet name ends up in an attribute of xl/workbook.xml and inside formulas of other cells; a name with quotes, angle brackets or formula syntax could inject markup or change what a formula reads. Start tags are patched as text, so a crafted tag in a hostile file could make the patch land in the wrong place.",
+                  "mitigation": "Sheet names are limited to 31 characters, without \\ / ? * [ ] :, control characters or an apostrophe at either end, and must be unique ignoring case. They are XML-escaped when written and quoted with doubled apostrophes inside formulas; formula text is XML-escaped. The file is read back and compared with memory before it replaces the original, which catches a patch that landed wrong.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "6aa81440-da8a-4661-ace9-e4f799797d62",
+            "source": {
+              "cell": "fda37dff-6b0e-4299-b4cf-2087adab1fe1"
+            },
+            "target": {
+              "cell": "04f8c0f6-2b0e-4218-b109-2070070a9ba1"
+            },
+            "labels": [
+              "saves edits"
+            ],
+            "vertices": [
+              {
+                "x": 520,
+                "y": 520
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 20
+  }
+}

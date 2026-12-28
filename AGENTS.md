@@ -1,0 +1,41 @@
+# AGENTS.md
+
+- Standard library only: no third-party modules, so there is no dependency supply chain or cooldown to manage.
+- Text from a workbook (cell values, sheet names) and the file name reach the terminal only through `terminal.Frame`, which replaces control characters; never write them to the terminal any other way, or a hostile file can send it commands. Messages printed after the viewer closes go through `report()` in `main.go`, which sanitises the same way.
+- `_xHHHH_` escapes in strings are decoded on read, so control characters do arrive in cell text; the frame is the only place they are neutralised.
+- The limits in `internal/workbook/reader.go` (part size, cell count, merged cells) guard against hostile files. Past the cell limit the workbook is cut short with a warning, not rejected.
+- A sheet that cannot be read becomes a warning; the workbook fails only when no sheet is readable.
+- Formulas are never evaluated: the value stored in the file is shown.
+- Formula cells cannot be edited: replacing one would need the calculation chain and any shared formula repaired too. Lift this only together with that repair.
+- An edit makes every formula that reads the cell stale, through other formulas too (`Workbook.RefreshStale`). A formula the scanner cannot fully read (names, `INDIRECT`, `OFFSET`, other workbooks, row ranges) depends on everything: when unsure, mark stale, never the reverse.
+- Save strips the stored result of stale formulas and sets `fullCalcOnLoad`, so no application shows an outdated number.
+- Hidden sheets are loaded but never shown (`Workbook.hidden`): their formulas must follow every structural change and go stale like any other. Loop over `allSheets()`, not `Sheets`, for anything about formulas or saving.
+- Rows, columns and file sheets change only when nothing in the file names cell ranges gogo-sheets does not rewrite (`sheetRangeFeatures`, `workbookRangeParts`, defined names, array formulas, formulas the scanner cannot fully read). A new feature that holds ranges goes into those lists; when unsure, block.
+- Inserting and deleting never reorders the cells that remain, which is what lets the save walk the sheet part once, front to back. An operation that reorders (sort, move) needs another writer.
+- A cell read from the file remembers where it sat (`fromFile`, `source`) and is copied from there on save, wherever it is now. `Sheet.removed` lists the file cells an edit replaced; a file cell that is neither in memory nor in `removed` was never loaded (format only, or past the cell limit) and must be kept.
+- A formula whose reference lost cells (a deleted row inside its range, a deleted sheet) is `outdated`: its text may be valid but its result is not.
+- Once a sheet has moved rows or columns or a rewritten formula, its shared formulas are written out per cell: the group no longer shares one text.
+- A save after any structural change drops `xl/calcChain.xml` with its relationship and content type: it names cells by position and Excel reports a damaged file when it is wrong.
+- Deleting a sheet removes `activeTab` and `firstSheet` from the workbook views; they count sheets and may point past the end.
+- A sheet with its own relationships part cannot be deleted: its charts, comments or tables would stay in the file with nothing pointing at them.
+- After a successful save the workbook in memory is replaced by the file read back, and the viewer drops its undo history, whose steps no longer fit.
+- Sheet names are checked (`validateSheetName`) before they reach `xl/workbook.xml` and formulas; in formulas they go through `sheetPrefix`, which quotes them.
+- Save never re-encodes XML: it copies a part byte for byte and replaces only the byte ranges that changed (`sheetRewriter`, `patchElements`). Go's XML encoder mangles namespaces, so do not switch to decode-and-encode.
+- Save copies every untouched part with `zip.Writer.Copy` (raw, no recompression), writes to a temporary file in the same folder, reads it back, compares every cell, sheet name and merged area with memory, then renames. Keep that order: the original must stay intact until the copy is proven.
+- Attributes are replaced in raw start tags with a pattern; a hostile tag can fool it, and the read-back comparison is what catches that. Do not weaken the comparison.
+- Save is refused when the file's size or modification time differ from when it was opened; the edits stay in memory.
+- Edited text is written as inline strings, never added to the shared strings part, and never as a formula, even when it starts with `=`.
+- A row that gains a cell loses its `spans` attribute, a width hint the new cell may contradict.
+- Committing the editor with its text unchanged is a no-op. For numbers and dates the editor starts from the stored number, so the cell keeps its kind.
+- Pasted text arrives only through bracketed paste (`EventPaste`) and is never interpreted as keys.
+- A number or date that does not fit its column is drawn as `#`, never cut, because a truncated number reads as a different value. Only left-aligned text runs over empty neighbours.
+- The viewer always sets both text and background colours (a light theme) and never relies on the terminal's defaults, so it looks the same in a dark terminal.
+- The terminal must be restored on every way out: `run()` returns an exit code and `main` calls `os.Exit` after the defers ran; do not call `os.Exit` or `log.Fatal` anywhere else.
+- Ctrl+C arrives as a key because raw mode turns signals off; `KeyInterrupt` and Ctrl+Q must keep working in every viewer state, the editor and a too-small window included. With unsaved changes the first press warns and the second quits.
+- A lone ESC byte is read as the Escape key without waiting: terminals send a sequence in one write. A sequence split right after ESC would misparse; accepted.
+- The log holds no file names, no cell contents and no typed text, only counts, durations, the file extension and the kind of a failure. Save errors carry the file path, so log `errorKind(err)`, not the error.
+- `install`: file paths reach the shell only through AppleScript `quoted form of`, after `--`. Tools are called by absolute path with argument lists, never through a shell.
+- `install` re-signs the bundle (ad hoc) after editing `Info.plist`; without it macOS refuses to launch the app.
+- `install` replaces only a bundle whose identifier is `io.github.timezhero.gogo-sheets`; anything else at that path is an error.
+- The binary's path is baked into `GogoSheets.app`; moving the binary needs `install` again.
+- `internal/sample` is the seed data: every case the reader or viewer handles gets a cell there, and the tests read it.
