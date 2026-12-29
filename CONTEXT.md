@@ -135,7 +135,10 @@ A formula result that may be outdated: uncalculated, outdated, or reading an edi
 The one-line message in the title row: saved, a refusal, or a warning.
 
 **App bundle**:
-The macOS application (`GogoSheets.app`) that Finder launches for a spreadsheet; it opens a Terminal window running the viewer.
+The macOS application (`GogoSheets.app`) that Finder launches for a spreadsheet; it opens a window of the chosen terminal application running the viewer.
+
+**Launcher**:
+The throwaway shell script the app bundle hands to the terminal application to start the viewer on one file.
 
 ## Invariants
 

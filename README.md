@@ -18,7 +18,15 @@ gogo-sheets install
 
 The first command puts the `gogo-sheets` binary in `~/go/bin` (add it to your `PATH` if `gogo-sheets` is not found). Run it again to update.
 
-The second is for macOS: it creates `~/Applications/GogoSheets.app` so spreadsheets open with a double-click. Then, once: select any `.xlsx` in Finder, press `Cmd+I`, choose GogoSheets under "Open with" and click "Change All". The first time, macOS asks whether GogoSheets may control Terminal: allow it.
+The second is for macOS: it creates `~/Applications/GogoSheets.app` so spreadsheets open with a double-click. Then, once: select any `.xlsx` in Finder, press `Cmd+I`, choose GogoSheets under "Open with" and click "Change All".
+
+Spreadsheets open in the terminal you ran `install` from. To pick another, name it:
+
+```bash
+gogo-sheets install Warp
+```
+
+Any terminal that runs a `.command` file handed to it works: tested with Warp; Terminal, iTerm and Ghostty accept such files too. Run `install` again if you move the binary.
 
 ## Use
 
@@ -75,7 +83,7 @@ Not supported yet:
 - [ ] Showing charts, images and comments (they are kept in the file)
 - [ ] Number formats in the file's locale (everything is shown the English way)
 - [ ] `.xls`, `.csv`, `.ods`, password-protected workbooks
-- [ ] Windows; terminals other than Terminal.app for `GogoSheets.app`
+- [ ] Windows
 - [ ] Downloadable release binaries
 
 ## Development

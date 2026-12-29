@@ -35,6 +35,9 @@
 - A lone ESC byte is read as the Escape key without waiting: terminals send a sequence in one write. A sequence split right after ESC would misparse; accepted.
 - The log holds no file names, no cell contents and no typed text, only counts, durations, the file extension and the kind of a failure. Save errors carry the file path, so log `errorKind(err)`, not the error.
 - `install`: file paths reach the shell only through AppleScript `quoted form of`, after `--`. Tools are called by absolute path with argument lists, never through a shell.
+- `GogoSheets.app` starts the viewer by handing a throwaway `open.command` script to the terminal application with `open -a`. Do not go back to `tell application "Terminal"`: it only works with Terminal.app and needs the permission to control it.
+- The launcher script is made in a `mktemp -d` folder (readable by this user only) and deletes itself and the folder before starting the viewer; keep both, it holds a command that will be run.
+- A terminal is named by application name or absolute `.app` path and looked up only in the application folders, never as a relative path.
 - `install` re-signs the bundle (ad hoc) after editing `Info.plist`; without it macOS refuses to launch the app.
 - `install` replaces only a bundle whose identifier is `io.github.timezhero.gogo-sheets`; anything else at that path is an error.
 - The binary's path is baked into `GogoSheets.app`; moving the binary needs `install` again.
