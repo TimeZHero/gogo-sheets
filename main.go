@@ -38,8 +38,11 @@ const (
 
 Usage:
   gogo-sheets [options] <file.xlsx>   open a spreadsheet
-  gogo-sheets install                 create GogoSheets.app so Finder can open spreadsheets with gogo-sheets (macOS)
+  gogo-sheets install [terminal]      create GogoSheets.app so Finder can open spreadsheets with gogo-sheets (macOS);
+                                      terminal is the application to open them in, such as Warp or Ghostty
+                                      (default: the one this command runs in)
   gogo-sheets sample <file.xlsx>      write a demonstration spreadsheet
+  gogo-sheets launch <app> <file>     open a spreadsheet in a terminal app (what GogoSheets.app runs)
   gogo-sheets version                 print the version
 
 Options:
@@ -79,8 +82,10 @@ func run(arguments []string, errorOutput io.Writer) int {
 		return exitUsage
 	case command == "version" && flags.NArg() == 1:
 		fmt.Println(version)
-	case command == "install" && flags.NArg() == 1:
-		err = installApp(logger)
+	case command == "install" && flags.NArg() <= 2:
+		err = installApp(logger, flags.Arg(1))
+	case command == "launch" && flags.NArg() == 3:
+		err = launch(logger, flags.Arg(1), flags.Arg(2))
 	case command == "sample" && flags.NArg() == 2:
 		err = writeSample(flags.Arg(1))
 	case flags.NArg() == 1:
@@ -134,6 +139,7 @@ func view(logger *slog.Logger, filePath string, colors string, errorOutput io.Wr
 	}
 	// The terminal must be restored on every way out, panics included.
 	defer session.Close()
+	session.SetTitle(filepath.Base(filePath) + " · gogo-sheets")
 
 	err = viewer.New(book, filepath.Base(filePath), logger).Run(ctx, session)
 	session.Close()
@@ -159,7 +165,7 @@ func colorMode(colors string) (terminal.ColorMode, error) {
 	return 0, fmt.Errorf("unknown -colors value %q: use auto, truecolor or 256", colors)
 }
 
-func installApp(logger *slog.Logger) error {
+func installApp(logger *slog.Logger, terminalName string) error {
 	binaryPath, err := os.Executable()
 	if err != nil {
 		return fmt.Errorf("locate the gogo-sheets binary: %w", err)
@@ -173,22 +179,58 @@ func installApp(logger *slog.Logger) error {
 		return fmt.Errorf("locate the home folder: %w", err)
 	}
 
-	bundlePath, err := appbundle.Install(context.Background(), logger, runtime.GOOS, binaryPath, filepath.Join(home, "Applications"))
+	if terminalName == "" {
+		terminalName = appbundle.TerminalFor(os.Getenv("TERM_PROGRAM"))
+	}
+	terminalPath, err := appbundle.FindTerminal(terminalName, appbundle.ApplicationRoots(home))
+	if err != nil && runtime.GOOS == "darwin" {
+		return err
+	}
+
+	bundlePath, err := appbundle.Install(context.Background(), logger, runtime.GOOS, binaryPath, terminalPath, filepath.Join(home, "Applications"))
 	if err != nil {
 		return err
 	}
 
 	fmt.Printf(`Created %s
+Spreadsheets will open in %s. For another terminal: gogo-sheets install <name>
 
 To open spreadsheets with a double-click:
   1. In Finder, select any .xlsx file and press Cmd+I.
   2. Under "Open with", choose GogoSheets, then click "Change All".
 
-The first time, macOS asks whether GogoSheets may control Terminal: allow it.
 Run "gogo-sheets install" again if you move the gogo-sheets binary.
-`, bundlePath)
+`, bundlePath, strings.TrimSuffix(filepath.Base(terminalPath), ".app"))
 
 	return nil
+}
+
+// launch is what GogoSheets.app runs for each spreadsheet it is given.
+func launch(logger *slog.Logger, terminalPath string, filePath string) error {
+	binaryPath, err := os.Executable()
+	if err != nil {
+		return fmt.Errorf("locate the gogo-sheets binary: %w", err)
+	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return fmt.Errorf("locate the home folder: %w", err)
+	}
+
+	err = appbundle.NewLauncher(logger, binaryPath, terminalPath, home).Launch(context.Background(), filePath)
+	if err != nil {
+		logger.Error("launch failed", "error", launchErrorKind(err))
+	}
+
+	return err
+}
+
+// launchErrorKind names a failure without the paths its message carries.
+func launchErrorKind(err error) string {
+	if errors.Is(err, appbundle.ErrUnsafeFilePath) {
+		return "unsafe path"
+	}
+
+	return "launch failed"
 }
 
 func writeSample(filePath string) error {

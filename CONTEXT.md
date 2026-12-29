@@ -80,6 +80,9 @@ The range between the active cell and the extent.
 **Selection summary**:
 The sum, average and count of a selection of more than one cell, shown beside the tabs.
 
+**Scrollbar**:
+The strip on the right and the one above the tabs that show where the view is in the sheet. Its track is the whole strip; its thumb is the part that stands for what is on screen and can be dragged.
+
 **Divider**:
 The vertical line between two columns. In the header it is the handle that resizes the column on its left.
 
@@ -135,7 +138,13 @@ A formula result that may be outdated: uncalculated, outdated, or reading an edi
 The one-line message in the title row: saved, a refusal, or a warning.
 
 **App bundle**:
-The macOS application (`GogoSheets.app`) that Finder launches for a spreadsheet; it opens a Terminal window running the viewer.
+The macOS application (`GogoSheets.app`) that Finder launches for a spreadsheet; it opens the viewer in the chosen terminal application.
+
+**Launcher**:
+What turns a double-clicked file into a terminal running the viewer: a throwaway shell script for most terminals, a tab configuration for Warp.
+
+**Tab configuration**:
+Warp's own file format for "open a tab and run this"; the launcher writes one per file and removes it afterwards.
 
 ## Invariants
 

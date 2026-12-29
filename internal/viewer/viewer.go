@@ -15,10 +15,10 @@ const (
 	formulaRow = 1
 	headerRow  = 2
 	gridTop    = 3
-	chromeRows = 4
+	chromeRows = 5
 
 	minimumWidth  = 30
-	minimumHeight = 7
+	minimumHeight = 8
 
 	defaultColumnWidth = 12
 	minimumColumnWidth = 2
@@ -55,6 +55,8 @@ const (
 	dragRows
 	dragColumns
 	dragResize
+	dragScrollRows
+	dragScrollColumns
 )
 
 // sheetView is what the person sees of one sheet: scroll position, selection
@@ -98,6 +100,8 @@ type Viewer struct {
 	drag         dragMode
 	resizeColumn int
 	resizeLeft   int
+	// scrollGrab is how far into the thumb the pointer took hold of a scrollbar.
+	scrollGrab int
 
 	editor        editor
 	menu          menu
@@ -161,6 +165,15 @@ func (viewer *Viewer) gridHeight() int {
 	return max(viewer.height-chromeRows, 0)
 }
 
+// gridWidth leaves the last screen column to the vertical scrollbar.
+func (viewer *Viewer) gridWidth() int {
+	return max(viewer.width-1, 0)
+}
+
+func (viewer *Viewer) scrollbarRow() int {
+	return viewer.height - 2
+}
+
 func (viewer *Viewer) tabsRow() int {
 	return viewer.height - 1
 }
@@ -198,9 +211,9 @@ func (viewer *Viewer) layout() {
 	viewer.spans = viewer.spans[:0]
 
 	left := viewer.gutterWidth()
-	for column := view.leftColumn; column < view.columnCount && left < viewer.width; column++ {
+	for column := view.leftColumn; column < view.columnCount && left < viewer.gridWidth(); column++ {
 		width := viewer.columnWidth(column)
-		viewer.spans = append(viewer.spans, columnSpan{column: column, left: left, width: min(width, viewer.width-left)})
+		viewer.spans = append(viewer.spans, columnSpan{column: column, left: left, width: min(width, viewer.gridWidth()-left)})
 		left += width + 1
 	}
 }

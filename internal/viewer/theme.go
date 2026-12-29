@@ -16,6 +16,8 @@ var (
 	colorBrand          = terminal.Color{Red: 0x18, Green: 0x80, Blue: 0x38}
 	colorOutside        = terminal.Color{Red: 0xF1, Green: 0xF3, Blue: 0xF4}
 	colorError          = terminal.Color{Red: 0xC5, Green: 0x22, Blue: 0x1F}
+	colorScrollTrack    = terminal.Color{Red: 0xEE, Green: 0xF0, Blue: 0xF2}
+	colorScrollThumb    = terminal.Color{Red: 0xBD, Green: 0xC1, Blue: 0xC6}
 )
 
 const selectionTint = 0.16
@@ -37,6 +39,8 @@ var (
 	styleEditor        = terminal.Style{Foreground: colorText, Background: colorSheet, Underline: true}
 	styleEditorCursor  = terminal.Style{Foreground: colorSheet, Background: colorAccent}
 	styleStale         = terminal.Style{Foreground: colorMutedText, Italic: true}
+	styleScrollTrack   = terminal.Style{Foreground: colorMutedText, Background: colorScrollTrack}
+	styleScrollThumb   = terminal.Style{Foreground: colorMutedText, Background: colorScrollThumb}
 	styleMenu          = terminal.Style{Foreground: colorText, Background: colorChrome}
 	styleMenuBorder    = terminal.Style{Foreground: colorMutedText, Background: colorChrome}
 	styleMenuSelected  = terminal.Style{Foreground: colorSheet, Background: colorAccent, Bold: true}

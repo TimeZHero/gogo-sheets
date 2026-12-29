@@ -18,7 +18,15 @@ gogo-sheets install
 
 The first command puts the `gogo-sheets` binary in `~/go/bin` (add it to your `PATH` if `gogo-sheets` is not found). Run it again to update.
 
-The second is for macOS: it creates `~/Applications/GogoSheets.app` so spreadsheets open with a double-click. Then, once: select any `.xlsx` in Finder, press `Cmd+I`, choose GogoSheets under "Open with" and click "Change All". The first time, macOS asks whether GogoSheets may control Terminal: allow it.
+The second is for macOS: it creates `~/Applications/GogoSheets.app` so spreadsheets open with a double-click. Then, once: select any `.xlsx` in Finder, press `Cmd+I`, choose GogoSheets under "Open with" and click "Change All".
+
+Spreadsheets open in the terminal you ran `install` from. To pick another, name it:
+
+```bash
+gogo-sheets install Warp
+```
+
+Warp is opened through its own links, so the file lands in a new tab of the open window with its name as the title; any other terminal that runs a `.command` file handed to it works too (Terminal, iTerm and Ghostty accept such files; not tested). Run `install` again if you move the binary.
 
 ## Use
 
@@ -40,7 +48,7 @@ No spreadsheet at hand? `gogo-sheets sample demo.xlsx` writes a demonstration on
 | Switch sheet | Click a tab, or `Ctrl+Page Up` / `Ctrl+Page Down` |
 | Add, rename, delete a sheet | `+` after the tabs, double-click a tab, right-click a tab |
 | Resize a column | Drag the divider in the column header |
-| Scroll | Wheel; `Shift` + wheel goes sideways |
+| Scroll | Wheel, or drag the scrollbars on the right and at the bottom (click the track to jump). `Shift` + wheel or a sideways swipe goes sideways where the terminal passes it on; Warp does not |
 | Undo / redo | `Ctrl+Z` / `Ctrl+Y` |
 | Save | `Ctrl+S` |
 | Quit | `Ctrl+Q` or `Ctrl+C`; with unsaved changes, press twice |
@@ -75,7 +83,7 @@ Not supported yet:
 - [ ] Showing charts, images and comments (they are kept in the file)
 - [ ] Number formats in the file's locale (everything is shown the English way)
 - [ ] `.xls`, `.csv`, `.ods`, password-protected workbooks
-- [ ] Windows; terminals other than Terminal.app for `GogoSheets.app`
+- [ ] Windows
 - [ ] Downloadable release binaries
 
 ## Development
