@@ -17,6 +17,12 @@ const (
 	beginFrame = "\x1b[?2026h"
 	endFrame   = "\x1b[?2026l"
 
+	// The window title is saved before it is set and put back on the way out;
+	// terminals without a title stack ignore both.
+	saveTitle    = "\x1b[22;0t"
+	restoreTitle = "\x1b[23;0t"
+	setTitle     = "\x1b]0;%s\x1b\\"
+
 	pendingEventLimit = 256
 	readBufferSize    = 1024
 )
@@ -57,7 +63,7 @@ func Open(input *os.File, output *os.File, mode ColorMode) (*Session, error) {
 	}
 
 	notifyResize(session.resized)
-	_, _ = output.WriteString(enterScreen)
+	_, _ = output.WriteString(saveTitle + enterScreen)
 	go session.readEvents()
 
 	return session, nil
@@ -65,9 +71,20 @@ func Open(input *os.File, output *os.File, mode ColorMode) (*Session, error) {
 
 func (session *Session) Close() {
 	session.closing.Do(func() {
-		_, _ = session.output.WriteString(leaveScreen)
+		_, _ = session.output.WriteString(leaveScreen + restoreTitle)
 		session.restore()
 	})
+}
+
+// SetTitle names the terminal window or tab. The title is sanitised: it holds
+// a file name, and an unescaped control character would end the sequence and
+// let the rest be read as commands.
+func (session *Session) SetTitle(title string) {
+	_, _ = session.output.WriteString(TitleSequence(title))
+}
+
+func TitleSequence(title string) string {
+	return fmt.Sprintf(setTitle, Sanitize(title))
 }
 
 func (session *Session) Events() <-chan Event {

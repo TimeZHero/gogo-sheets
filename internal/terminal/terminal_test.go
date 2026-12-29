@@ -113,3 +113,11 @@ func TestEncodeUsesThePaletteWhenAsked(test *testing.T) {
 		test.Errorf("painted = %q", painted)
 	}
 }
+
+func TestTitleSequenceCannotBeEndedByTheFileName(test *testing.T) {
+	sequence := TitleSequence("report\x1b\\\x1b]52;c;evil\x07\u009c.xlsx")
+
+	if want := "\x1b]0;report \\ ]52;c;evil  .xlsx\x1b\\"; sequence != want {
+		test.Errorf("sequence = %q, want %q", sequence, want)
+	}
+}
