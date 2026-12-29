@@ -245,6 +245,10 @@ func (viewer *Viewer) handleMouse(event terminal.Event) {
 }
 
 func (viewer *Viewer) handlePress(event terminal.Event) {
+	if viewer.pressScrollbar(event) {
+		return
+	}
+
 	view := viewer.view()
 	gutter := viewer.gutterWidth()
 	lastRow, lastColumn := view.rowCount-1, view.columnCount-1
@@ -319,6 +323,10 @@ func (viewer *Viewer) tabAt(screenColumn int) (tabSpan, bool) {
 // outside the selection first moves the selection there, so the menu always
 // acts on what the person pointed at.
 func (viewer *Viewer) handleRightPress(event terminal.Event) {
+	if _, _, onScrollbar := viewer.scrollbarAt(event); onScrollbar {
+		return
+	}
+
 	view := viewer.view()
 	gutter := viewer.gutterWidth()
 	lastRow, lastColumn := view.rowCount-1, view.columnCount-1
@@ -366,6 +374,11 @@ func (viewer *Viewer) handleDrag(event terminal.Event) {
 
 		return
 	}
+	if viewer.drag == dragScrollRows || viewer.drag == dragScrollColumns {
+		viewer.dragScrollbar(event)
+
+		return
+	}
 	if viewer.drag == dragNone {
 		return
 	}
@@ -396,7 +409,7 @@ func (viewer *Viewer) scrollTowards(event terminal.Event) {
 	if viewer.drag != dragRows {
 		if event.Column < viewer.gutterWidth() {
 			columns = -1
-		} else if event.Column >= viewer.width-1 {
+		} else if event.Column >= viewer.gridWidth()-1 {
 			columns = 1
 		}
 	}

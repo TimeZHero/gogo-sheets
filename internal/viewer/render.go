@@ -28,6 +28,7 @@ func (viewer *Viewer) Render() *terminal.Frame {
 	for line := range viewer.gridHeight() {
 		viewer.drawGridRow(frame, line)
 	}
+	viewer.drawScrollbars(frame)
 	viewer.drawTabs(frame)
 	viewer.drawMenu(frame)
 
@@ -282,7 +283,7 @@ func (viewer *Viewer) drawEditor(frame *terminal.Frame, row int, screenRow int) 
 		}
 
 		buffer, cursor := viewer.editor.buffer, viewer.editor.cursor
-		width := min(max(span.width, terminal.TextWidth(string(buffer))+1), viewer.width-span.left)
+		width := min(max(span.width, terminal.TextWidth(string(buffer))+1), viewer.gridWidth()-span.left)
 
 		// Scroll the text so the cursor stays inside the editor.
 		first := 0

@@ -117,8 +117,8 @@ func TestTheEditorKeepsTheCursorVisibleInANarrowWindow(test *testing.T) {
 	if !strings.HasSuffix(strings.TrimRight(line, " "), "efghij") {
 		test.Errorf("the end of the text must be on screen: %q", line)
 	}
-	if cursor := viewer.Render().StyleAt(39, gridTop+1); cursor != styleEditorCursor {
-		test.Errorf("the cursor sits at the right edge, got %+v", cursor)
+	if cursor := viewer.Render().StyleAt(38, gridTop+1); cursor != styleEditorCursor {
+		test.Errorf("the cursor sits at the right edge of the grid, got %+v", cursor)
 	}
 }
 

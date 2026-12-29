@@ -273,11 +273,11 @@ func TestKeyboardMovesExtendsAndScrolls(test *testing.T) {
 	viewer.Handle(key(terminal.KeyEscape))
 	viewer.Handle(key(terminal.KeyPageDown))
 	frame := viewer.Render()
-	expectContains(test, frame.Line(formulaRow), " B21 ")
-	expectContains(test, frame.Line(screenHeight-2), " 21 ")
+	expectContains(test, frame.Line(formulaRow), " B20 ")
+	expectContains(test, frame.Line(screenHeight-3), " 20 ")
 
 	viewer.Handle(key(terminal.KeyEnd))
-	expectContains(test, viewer.Render().Line(formulaRow), " I21 ")
+	expectContains(test, viewer.Render().Line(formulaRow), " I20 ")
 
 	home := key(terminal.KeyHome)
 	home.Control = true
