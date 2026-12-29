@@ -2,6 +2,9 @@
 
 - Standard library only: no third-party modules, so there is no dependency supply chain or cooldown to manage.
 - Text from a workbook (cell values, sheet names) and the file name reach the terminal only through `terminal.Frame`, which replaces control characters; never write them to the terminal any other way, or a hostile file can send it commands. Messages printed after the viewer closes go through `report()` in `main.go`, which sanitises the same way.
+- The one other place the file name is written is the window title (`Session.SetTitle`), sanitised by `TitleSequence`; an unescaped control character there would end the title and run as a command.
+- Scrollbars exist because some terminals (Warp) forward only plain up/down wheel steps to full-screen programs, no sideways axis and no modifiers. Do not replace them with wheel tricks.
+- The last screen column and the row above the tabs belong to the scrollbars: lay the grid out against `gridWidth()` and `gridHeight()`, never the window size.
 - `_xHHHH_` escapes in strings are decoded on read, so control characters do arrive in cell text; the frame is the only place they are neutralised.
 - The limits in `internal/workbook/reader.go` (part size, cell count, merged cells) guard against hostile files. Past the cell limit the workbook is cut short with a warning, not rejected.
 - A sheet that cannot be read becomes a warning; the workbook fails only when no sheet is readable.
@@ -35,9 +38,15 @@
 - A lone ESC byte is read as the Escape key without waiting: terminals send a sequence in one write. A sequence split right after ESC would misparse; accepted.
 - The log holds no file names, no cell contents and no typed text, only counts, durations, the file extension and the kind of a failure. Save errors carry the file path, so log `errorKind(err)`, not the error.
 - `install`: file paths reach the shell only through AppleScript `quoted form of`, after `--`. Tools are called by absolute path with argument lists, never through a shell.
-- `GogoSheets.app` starts the viewer by handing a throwaway `open.command` script to the terminal application with `open -a`. Do not go back to `tell application "Terminal"`: it only works with Terminal.app and needs the permission to control it.
-- The launcher script is made in a `mktemp -d` folder (readable by this user only) and deletes itself and the folder before starting the viewer; keep both, it holds a command that will be run.
+- `GogoSheets.app` only calls `gogo-sheets launch <terminal> <file>` in the background; how a terminal is opened lives in Go (`appbundle.Launcher`) so it can be tested. Do not go back to `tell application "Terminal"`: it only works with Terminal.app and needs the permission to control it.
+- Most terminals get a throwaway `open.command` script through `open -a`. It is made in a `MkdirTemp` folder (this user only) and deletes itself and the folder before starting the viewer; keep both, it holds a command that will be run.
+- Warp shows the path of an opened script as the command, so for Warp the launcher writes a tab configuration to `~/.warp/tab_configs`, opens `warp://tab_config/<name>` and removes the file after ten seconds. Warp reads the file only when it handles the link, so removing it sooner can lose the launch.
+- A tab configuration, not a launch configuration (`warp://launch/`): that one always opens a new window, this one a tab in the window already open.
+- Warp fills `{{name}}` placeholders in a tab configuration, so a path containing `{{` goes through the launcher script instead.
+- Every value in that configuration is written as a JSON string (a valid TOML basic string), and the command inside is shell-quoted; a path with control characters is refused. Keep both layers: the file name is untrusted.
+- The command Warp runs names the file relative to its folder; a name that starts with `-` or has no dot gets `./` in front, so it is never read as an option or as one of gogo-sheets' own commands.
 - A terminal is named by application name or absolute `.app` path and looked up only in the application folders, never as a relative path.
+- `LSUIElement` keeps `GogoSheets.app` out of the Dock: it only hands the file to the terminal and has nothing to show.
 - `install` re-signs the bundle (ad hoc) after editing `Info.plist`; without it macOS refuses to launch the app.
 - `install` replaces only a bundle whose identifier is `io.github.timezhero.gogo-sheets`; anything else at that path is an error.
 - The binary's path is baked into `GogoSheets.app`; moving the binary needs `install` again.

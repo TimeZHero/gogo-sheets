@@ -26,7 +26,7 @@ Spreadsheets open in the terminal you ran `install` from. To pick another, name 
 gogo-sheets install Warp
 ```
 
-Any terminal that runs a `.command` file handed to it works: tested with Warp; Terminal, iTerm and Ghostty accept such files too. Run `install` again if you move the binary.
+Warp is opened through its own links, so the file lands in a new tab of the open window with its name as the title; any other terminal that runs a `.command` file handed to it works too (Terminal, iTerm and Ghostty accept such files; not tested). Run `install` again if you move the binary.
 
 ## Use
 
@@ -48,7 +48,7 @@ No spreadsheet at hand? `gogo-sheets sample demo.xlsx` writes a demonstration on
 | Switch sheet | Click a tab, or `Ctrl+Page Up` / `Ctrl+Page Down` |
 | Add, rename, delete a sheet | `+` after the tabs, double-click a tab, right-click a tab |
 | Resize a column | Drag the divider in the column header |
-| Scroll | Wheel; `Shift` + wheel goes sideways |
+| Scroll | Wheel, or drag the scrollbars on the right and at the bottom (click the track to jump). `Shift` + wheel or a sideways swipe goes sideways where the terminal passes it on; Warp does not |
 | Undo / redo | `Ctrl+Z` / `Ctrl+Y` |
 | Save | `Ctrl+S` |
 | Quit | `Ctrl+Q` or `Ctrl+C`; with unsaved changes, press twice |
