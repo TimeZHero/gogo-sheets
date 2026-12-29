@@ -42,6 +42,7 @@ Usage:
                                       terminal is the application to open them in, such as Warp or Ghostty
                                       (default: the one this command runs in)
   gogo-sheets sample <file.xlsx>      write a demonstration spreadsheet
+  gogo-sheets launch <app> <file>     open a spreadsheet in a terminal app (what GogoSheets.app runs)
   gogo-sheets version                 print the version
 
 Options:
@@ -83,6 +84,8 @@ func run(arguments []string, errorOutput io.Writer) int {
 		fmt.Println(version)
 	case command == "install" && flags.NArg() <= 2:
 		err = installApp(logger, flags.Arg(1))
+	case command == "launch" && flags.NArg() == 3:
+		err = launch(logger, flags.Arg(1), flags.Arg(2))
 	case command == "sample" && flags.NArg() == 2:
 		err = writeSample(flags.Arg(1))
 	case flags.NArg() == 1:
@@ -136,6 +139,7 @@ func view(logger *slog.Logger, filePath string, colors string, errorOutput io.Wr
 	}
 	// The terminal must be restored on every way out, panics included.
 	defer session.Close()
+	session.SetTitle(filepath.Base(filePath) + " · gogo-sheets")
 
 	err = viewer.New(book, filepath.Base(filePath), logger).Run(ctx, session)
 	session.Close()
@@ -199,6 +203,34 @@ Run "gogo-sheets install" again if you move the gogo-sheets binary.
 `, bundlePath, strings.TrimSuffix(filepath.Base(terminalPath), ".app"))
 
 	return nil
+}
+
+// launch is what GogoSheets.app runs for each spreadsheet it is given.
+func launch(logger *slog.Logger, terminalPath string, filePath string) error {
+	binaryPath, err := os.Executable()
+	if err != nil {
+		return fmt.Errorf("locate the gogo-sheets binary: %w", err)
+	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return fmt.Errorf("locate the home folder: %w", err)
+	}
+
+	err = appbundle.NewLauncher(logger, binaryPath, terminalPath, home).Launch(context.Background(), filePath)
+	if err != nil {
+		logger.Error("launch failed", "error", launchErrorKind(err))
+	}
+
+	return err
+}
+
+// launchErrorKind names a failure without the paths its message carries.
+func launchErrorKind(err error) string {
+	if errors.Is(err, appbundle.ErrUnsafeFilePath) {
+		return "unsafe path"
+	}
+
+	return "launch failed"
 }
 
 func writeSample(filePath string) error {

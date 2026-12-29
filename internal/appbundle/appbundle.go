@@ -84,12 +84,9 @@ func ApplicationRoots(home string) []string {
 }
 
 // Script is the AppleScript the application runs. Finder hands the opened
-// files to "on open"; each one gets its own terminal window.
-//
-// The viewer is started through a throwaway shell script handed to the
-// terminal application, the one way of running a command that Terminal, Warp,
-// iTerm and Ghostty all accept, and one that needs no permission to control
-// another application.
+// files to "on open"; each one is passed to "gogo-sheets launch", which opens
+// it in a window of the terminal application. The script itself stays this
+// small so that everything worth testing is Go.
 func Script(binaryPath string, terminalPath string) (string, error) {
 	for _, character := range binaryPath + terminalPath {
 		if unicode.IsControl(character) {
@@ -97,16 +94,11 @@ func Script(binaryPath string, terminalPath string) (string, error) {
 		}
 	}
 
-	// File paths reach the shell only through "quoted form of", which escapes them,
-	// and after "--", so a path can never be read as an option. The launcher
-	// sits in a folder only this user can read and removes itself first.
+	// Paths reach the shell only through "quoted form of", which escapes them.
+	// The launch runs in the background so Finder is not kept waiting.
 	return fmt.Sprintf(`on open spreadsheets
 	repeat with spreadsheet in spreadsheets
-		set viewerCommand to "exec " & quoted form of %s & " -- " & quoted form of POSIX path of spreadsheet
-		set launcherFolder to do shell script "/usr/bin/mktemp -d -t gogo-sheets"
-		set launcher to launcherFolder & "/open.command"
-		set removeLauncher to "/bin/rm -f -- " & quoted form of launcher & "; /bin/rmdir -- " & quoted form of launcherFolder
-		do shell script "/usr/bin/printf '%%s\\n' '#!/bin/sh' " & quoted form of removeLauncher & " " & quoted form of viewerCommand & " > " & quoted form of launcher & " && /bin/chmod 700 " & quoted form of launcher & " && /usr/bin/open -a " & quoted form of %s & " " & quoted form of launcher
+		do shell script quoted form of %s & " launch " & quoted form of %s & " " & quoted form of POSIX path of spreadsheet & " > /dev/null 2>&1 &"
 	end repeat
 end open
 
@@ -172,6 +164,7 @@ func Install(ctx context.Context, logger *slog.Logger, operatingSystem string, b
 		{"compile the application", compilerPath, []string{"-o", bundlePath, scriptFile.Name()}},
 		{"set the identifier", plistPath, []string{"-replace", "CFBundleIdentifier", "-string", BundleIdentifier, informationPath}},
 		{"declare the spreadsheet type", plistPath, []string{"-replace", "CFBundleDocumentTypes", "-json", documentTypes, informationPath}},
+		{"keep the application out of the Dock", plistPath, []string{"-replace", "LSUIElement", "-bool", "true", informationPath}},
 		// Editing Info.plist breaks the signature the compiler made; macOS refuses to launch the app without a valid one.
 		{"sign the application", signerPath, []string{"--force", "--deep", "--sign", "-", bundlePath}},
 		{"register the application", registerPath, []string{"-f", bundlePath}},

@@ -18,11 +18,9 @@ func TestScriptEmbedsTheBinaryPathAsOneString(test *testing.T) {
 		test.Fatal(err)
 	}
 
-	if !strings.Contains(script, `quoted form of "/Users/sam/My \"Tools\"\\bin/gogo-sheets" & " -- " & quoted form of POSIX path of spreadsheet`) {
-		test.Errorf("binary path is not escaped:\n%s", script)
-	}
-	if !strings.Contains(script, `/usr/bin/open -a " & quoted form of "/Applications/My \"Term\".app" & " " & quoted form of launcher`) {
-		test.Errorf("terminal path is not escaped:\n%s", script)
+	expected := `do shell script quoted form of "/Users/sam/My \"Tools\"\\bin/gogo-sheets" & " launch " & quoted form of "/Applications/My \"Term\".app" & " " & quoted form of POSIX path of spreadsheet`
+	if !strings.Contains(script, expected) {
+		test.Errorf("paths are not escaped:\n%s", script)
 	}
 }
 
@@ -87,6 +85,7 @@ func TestInstallBuildsASignedBundleForSpreadsheets(test *testing.T) {
 	for key, expected := range map[string]string{
 		"CFBundleIdentifier":                           BundleIdentifier,
 		"CFBundleDocumentTypes.0.LSItemContentTypes.0": "org.openxmlformats.spreadsheetml.sheet",
+		"LSUIElement":                                  "true",
 	} {
 		value, err := exec.Command(plistPath, "-extract", key, "raw", informationPath).Output()
 		if err != nil || strings.TrimSpace(string(value)) != expected {
